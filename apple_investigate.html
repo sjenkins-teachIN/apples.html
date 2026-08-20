@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Great Apple Browning Science Test!</title>
+  <style>
+    :root {
+      --bg: #f4f9f4;
+      --card-bg: #ffffff;
+      --primary: #2e7d32;
+      --primary-hover: #1b5e20;
+      --accent: #ff9800;
+      --text: #2c3e50;
+      --border: #e0e0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Fredoka', cursive, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #c62828;
+      margin: 0 0 5px 0;
+      font-size: 2rem;
+      text-shadow: 1px 1px 0px #ffcdd2;
+    }
+
+    p.subtitle {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    .controls-panel {
+      background: var(--card-bg);
+      border: 3px solid #81c784;
+      border-radius: 15px;
+      padding: 15px;
+      width: 100%;
+      max-width: 850px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+
+    .timer-display {
+      font-size: 1.3rem;
+      font-weight: bold;
+      background: #e8f5e9;
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: 2px solid #a5d6a7;
+    }
+
+    .btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #1b5e20;
+      transition: all 0.1s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1b5e20;
+    }
+
+    .btn-reset {
+      background-color: #e53935;
+      box-shadow: 0 4px 0 #b71c1c;
+    }
+    .btn-reset:hover {
+      background-color: #c62828;
+    }
+
+    .plates-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 850px;
+    }
+
+    .plate-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 3px solid #b0bec5;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .plate-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #37474f;
+    }
+
+    select {
+      width: 100%;
+      padding: 8px;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      border: 2px solid #78909c;
+      background: #f1f8e9;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .plate-graphics {
+      width: 120px;
+      height: 120px;
+      position: relative;
+      margin: 10px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .plate-dish {
+      width: 120px;
+      height: 120px;
+      background: #eceff1;
+      border: 4px solid #cfd8dc;
+      border-radius: 50%;
+      position: absolute;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    /* Apple Slice Visuals */
+    .apple-slice {
+      width: 70px;
+      height: 90px;
+      background-color: #fff9c4; /* Fresh pale color */
+      border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+      position: absolute;
+      border: 3px solid #8bc34a; /* Peel */
+      border-top: none;
+      transition: background-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .apple-slice::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      width: 100%;
+      height: 8px;
+      background: #d32f2f; /* Red top peel */
+      border-radius: 5px 5px 0 0;
+    }
+
+    .face {
+      display: flex;
+      gap: 8px;
+      margin-top: -5px;
+      z-index: 2;
+    }
+
+    .eye {
+      width: 8px;
+      height: 8px;
+      background: #333;
+      border-radius: 50%;
+    }
+
+    .mouth {
+      width: 12px;
+      height: 6px;
+      border-bottom: 2px solid #333;
+      border-radius: 0 0 10px 10px;
+      margin-top: 2px;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+
+    .mouth.sad {
+      border-bottom: none;
+      border-top: 2px solid #333;
+      border-radius: 10px 10px 0 0;
+      margin-top: 5px;
+    }
+
+    .wrap-overlay {
+      position: absolute;
+      width: 85px;
+      height: 105px;
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px dashed #90caf9;
+      border-radius: 15px;
+      z-index: 3;
+      display: none;
+      pointer-events: none;
+    }
+
+    .fresh-meter {
+      margin-top: 5px;
+      font-size: 1rem;
+    }
+
+    .info-box {
+      background: #fffde7;
+      border: 2px dashed #fbc02d;
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 0.85rem;
+      text-align: center;
+      min-height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .winner-badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #ffd54f;
+      color: #e65100;
+      font-weight: bold;
+      padding: 4px 8px;
+      border-radius: 12px;
+      border: 2px solid #ffb300;
+      font-size: 0.8rem;
+      display: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      z-index: 4;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍎 Apple Science Lab! 🍏</h1>
+    <p class="subtitle">Which mystery treatment keeps our apple slices fresh and happy?</p>
+  </header>
+
+  <div class="controls-panel">
+    <div class="timer-display">🕒 Time Passed: <span id="time-text">0 Hours</span></div>
+    <button class="btn" id="start-btn" onclick="toggleTimer()">▶️ Fast Forward Time!</button>
+    <button class="btn btn-reset" onclick="resetLab()">🔄 Start Over</button>
+  </div>
+
+  <div class="plates-container">
+    <!-- Plate A -->
+    <div class="plate-card">
+      <div class="winner-badge" id="badge-0">🏆 Freshest!</div>
+      <div class="plate-title">Plate A</div>
+      <select id="select-0" onchange="updateTreatment(0)">
+        <option value="none">Nothing (Plain Air)</option>
+        <option value="lemon">Lemon Juice 🍋</option>
+        <option value="water">Plain Water 💧</option>
+        <option value="wrap">Plastic Wrap 🪙</option>
+        <option value="salt">Salt Water 🧂</option>
+        <option value="ice">Ice Box (Cold) ❄️</option>
+      </select>
+      <div class="plate-graphics">
+        <div class="plate-dish"></div>
+        <div class="wrap-overlay" id="wrap-0"></div>
+        <div class="apple-slice" id="slice-0">
+          <div class="face">
+            <div class="eye"></div>
+            <div class="eye"></div>
+          </div>
+          <div class="mouth" id="mouth-0"></div>
+        </div>
+      </div>
+      <div class="fresh-meter" id="stars-0">⭐⭐⭐⭐⭐</div>
+      <div class="info-box" id="info-0">Pick a treatment to start testing!</div>
+    </div>
+
+    <!-- Plate B -->
+    <div class="plate-card">
+      <div class="winner-badge" id="badge-1">🏆 Freshest!</div>
+      <div class="plate-title">Plate B</div>
+      <select id="select-1" onchange="updateTreatment(1)">
+        <option value="none">Nothing (Plain Air)</option>
+        <option value="lemon" selected>Lemon Juice 🍋</option>
+        <option value="water">Plain Water 💧</option>
+        <option value="wrap">Plastic Wrap 🪙</option>
+        <option value="salt">Salt Water 🧂</option>
+        <option value="ice">Ice Box (Cold) ❄️</option>
+      </select>
+      <div class="plate-graphics">
+        <div class="plate-dish"></div>
+        <div class="wrap-overlay" id="wrap-1"></div>
+        <div class="apple-slice" id="slice-1">
+          <div class="face">
+            <div class="eye"></div>
+            <div class="eye"></div>
+          </div>
+          <div class="mouth" id="mouth-1"></div>
+        </div>
+      </div>
+      <div class="fresh-meter" id="stars-1">⭐⭐⭐⭐⭐</div>
+      <div class="info-box" id="info-1">Pick a treatment to start testing!</div>
+    </div>
+
+    <!-- Plate C -->
+    <div class="plate-card">
+      <div class="winner-badge" id="badge-2">🏆 Freshest!</div>
+      <div class="plate-title">Plate C</div>
+      <select id="select-2" onchange="updateTreatment(2)">
+        <option value="none">Nothing (Plain Air)</option>
+        <option value="lemon">Lemon Juice 🍋</option>
+        <option value="water" selected>Plain Water 💧</option>
+        <option value="wrap">Plastic Wrap 🪙</option>
+        <option value="salt">Salt Water 🧂</option>
+        <option value="ice">Ice Box (Cold) ❄️</option>
+      </select>
+      <div class="plate-graphics">
+        <div class="plate-dish"></div>
+        <div class="wrap-overlay" id="wrap-2"></div>
+        <div class="apple-slice" id="slice-2">
+          <div class="face">
+            <div class="eye"></div>
+            <div class="eye"></div>
+          </div>
+          <div class="mouth" id="mouth-2"></div>
+        </div>
+      </div>
+      <div class="fresh-meter" id="stars-2">⭐⭐⭐⭐⭐</div>
+      <div class="info-box" id="info-2">Pick a treatment to start testing!</div>
+    </div>
+
+    <!-- Plate D -->
+    <div class="plate-card">
+      <div class="winner-badge" id="badge-3">🏆 Freshest!</div>
+      <div class="plate-title">Plate D</div>
+      <select id="select-3" onchange="updateTreatment(3)">
+        <option value="none">Nothing (Plain Air)</option>
+        <option value="lemon">Lemon Juice 🍋</option>
+        <option value="water">Plain Water 💧</option>
+        <option value="wrap" selected>Plastic Wrap 🪙</option>
+        <option value="salt">Salt Water 🧂</option>
+        <option value="ice">Ice Box (Cold) ❄️</option>
+      </select>
+      <div class="plate-graphics">
+        <div class="plate-dish"></div>
+        <div class="wrap-overlay" id="wrap-3"></div>
+        <div class="apple-slice" id="slice-3">
+          <div class="face">
+            <div class="eye"></div>
+            <div class="eye"></div>
+          </div>
+          <div class="mouth" id="mouth-3"></div>
+        </div>
+      </div>
+      <div class="fresh-meter" id="stars-3">⭐⭐⭐⭐⭐</div>
+      <div class="info-box" id="info-3">Pick a treatment to start testing!</div>
+    </div>
+  </div>
+
+  <script>
+    const treatments = {
+      none: { name: "Nothing", speed: 1.0, info: "Air touches the slice directly. Turns brown fast!" },
+      lemon: { name: "Lemon Juice", speed: 0.05, info: "Lemon acid stops brown color from forming! 🍋" },
+      water: { name: "Plain Water", speed: 0.5, info: "Water blocks air a little bit, but not completely." },
+      wrap: { name: "Plastic Wrap", speed: 0.15, info: "Blocks air from touching the apple skin! 🛡️" },
+      salt: { name: "Salt Water", speed: 0.2, info: "Salt protects the slice and slows browning!" },
+      ice: { name: "Ice Box", speed: 0.25, info: "Cold makes the browning process super sleepy! ❄️" }
+    };
+
+    let hours = 0;
+    let timerId = null;
+    let running = false;
+
+    // Color interpolation function: Fresh Pale Yellow -> Oxidized Brown
+    function getSliceColor(brownnessPercent) {
+      // 0% = #fff9c4, 100% = #795548
+      const r = Math.round(255 - (255 - 121) * (brownnessPercent / 100));
+      const g = Math.round(249 - (249 - 85) * (brownnessPercent / 100));
+      const b = Math.round(196 - (196 - 72) * (brownnessPercent / 100));
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function updateTreatment(index) {
+      const select = document.getElementById(`select-${index}`);
+      const choice = select.value;
+      const wrapEl = document.getElementById(`wrap-${index}`);
+      
+      // Plastic wrap visual overlay
+      if (choice === 'wrap') {
+        wrapEl.style.display = 'block';
+      } else {
+        wrapEl.style.display = 'none';
+      }
+
+      document.getElementById(`info-${index}`).innerText = treatments[choice].info;
+      renderState();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("start-btn");
+      if (running) {
+        clearInterval(timerId);
+        running = false;
+        btn.innerText = "▶️ Fast Forward Time!";
+      } else {
+        running = true;
+        btn.innerText = "⏸️ Pause";
+        timerId = setInterval(() => {
+          hours += 0.5;
+          if (hours >= 12) {
+            hours = 12;
+            clearInterval(timerId);
+            running = false;
+            btn.innerText = "✅ Experiment Finished!";
+          }
+          renderState();
+        }, 400);
+      }
+    }
+
+    function renderState() {
+      document.getElementById("time-text").innerText = `${hours} Hours`;
+
+      let lowestBrowning = 100;
+      let browningValues = [];
+
+      for (let i = 0; i < 4; i++) {
+        const choice = document.getElementById(`select-${i}`).value;
+        const rate = treatments[choice].speed;
+        
+        // Calculate browning percentage capped at 100
+        let browning = Math.min(100, hours * rate * 20);
+        browningValues.push(browning);
+
+        if (browning < lowestBrowning) {
+          lowestBrowning = browning;
+        }
+
+        // Apply visual color shift
+        const sliceEl = document.getElementById(`slice-${i}`);
+        sliceEl.style.backgroundColor = getSliceColor(browning);
+
+        // Update face expression based on freshness
+        const mouthEl = document.getElementById(`mouth-${i}`);
+        if (browning > 50) {
+          mouthEl.classList.add('sad');
+        } else {
+          mouthEl.classList.remove('sad');
+        }
+
+        // Update star ratings
+        const starsEl = document.getElementById(`stars-${i}`);
+        if (browning < 15) starsEl.innerText = "⭐⭐⭐⭐⭐";
+        else if (browning < 35) starsEl.innerText = "⭐⭐⭐⭐";
+        else if (browning < 60) starsEl.innerText = "⭐⭐⭐";
+        else if (browning < 85) starsEl.innerText = "⭐⭐";
+        else starsEl.innerText = "⭐";
+      }
+
+      // Award "Freshest" badge to the least brown slice after time passes
+      for (let i = 0; i < 4; i++) {
+        const badge = document.getElementById(`badge-${i}`);
+        if (hours > 2 && browningValues[i] === lowestBrowning && lowestBrowning < 80) {
+          badge.style.display = 'block';
+        } else {
+          badge.style.display = 'none';
+        }
+      }
+    }
+
+    function resetLab() {
+      if (running) toggleTimer();
+      hours = 0;
+      for (let i = 0; i < 4; i++) {
+        updateTreatment(i);
+      }
+      document.getElementById("start-btn").innerText = "▶️ Fast Forward Time!";
+      renderState();
+    }
+
+    // Initialize state on load
+    for (let i = 0; i < 4; i++) {
+      updateTreatment(i);
+    }
+  </script>
+</body>
+</html>
